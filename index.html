@@ -153,8 +153,8 @@ footer{background:var(--dark);color:#d9cfe6;padding:2.5rem 0;font-size:.93rem}fo
 <li><h3>Check fit</h3><p>Confirm your role, credential or CE need, and DV-101 status.</p></li>
 <li><h3>Register</h3><p>One online form, no Google sign-in required. Say who is paying.</p></li>
 <li><h3>Confirm prerequisite</h3><p>Share proof of DV-101 completion.</p></li>
-<li><h3>Pay</h3><p>Secure online payment by the deadline.</p></li>
-<li><h3>Seat confirmed</h3><p>Reminders and joining details sent automatically.</p></li></ol>
+<li><h3>Pay</h3><p>Secure online payment by the deadline. <span class="b cf">Confirm</span></p></li>
+<li><h3>Seat confirmed</h3><p>Reminders and joining details sent automatically. <span class="b cf">Confirm</span></p></li></ol>
 <p>The cohort is confirmed once the minimum paid enrollment is reached. <span class="b cf">PBF to set</span></p>
 </div></section>
 <section class="alt-bg"><div class="wrap"><h2>Training inquiry</h2><div class="formbox" data-stream="training"></div></div></section>
@@ -253,17 +253,49 @@ footer{background:var(--dark);color:#d9cfe6;padding:2.5rem 0;font-size:.93rem}fo
 </div></footer>
 
 <script>
-/* Configurable routing. Stage names are placeholders until the CRM team confirms them. */
+/* ===== CRM ROUTING (from the CRM team, matches PBF's HubSpot setup, Dec 5, 2026) =====
+   Each landing-page form sends its inquiry to one HubSpot pipeline.
+   "start" is the first stage a new web inquiry lands in.
+   The Giving page splits into two pipelines based on the "Area of interest" answer. */
 const ROUTING={
- training:{stream:"Training & Certification",pipeline:"Individual Enrollment (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Credentialed Advocate","Clinician"]},
- agency:{stream:"Agency Training & Service Contracts",pipeline:"Agency Contracts (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Police Training Lead","Agency Program Director"]},
- grants:{stream:"State & Federal Grants",pipeline:"Public Grants (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Public Funder"]},
- giving:{stream:"Donations, Sponsorships & Events",pipeline:"Private Funding / Corporate Giving (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Private Foundation","Corporate Funder","Behavioral Health Funder"]}};
+ training:{stream:"Advocate Training & Certification",pipeline:"Individual Enrollment",start:"Inquiry",
+  stages:["Inquiry","Application","DV-101 check","Qualified","Invoiced","Paid","Enrolled","Completed"],
+  personas:["Credentialed Advocate","Clinician"]},
+ agency:{stream:"Agency Training & Service Contracts",pipeline:"Agency Contracts",start:"Lead",
+  stages:["Lead","Discovery call","Proposal","Chief / director approval","Group invoice","Paid","Delivered","Renewal"],
+  personas:["Police Training Lead","Agency Program Director"]},
+ grants:{stream:"State, Federal & Foundation Grants",pipeline:"Public Grants",start:"Opportunity",
+  stages:["Opportunity","Eligibility","Application","Award","Contract","Reporting","Renewal"],
+  personas:["Public Funder"]},
+ giving:{stream:"Donations, Sponsorships & Charitable Events",
+  personas:["Private Foundation","Corporate Funder","Behavioral Health Funder"],
+  /* Picks the pipeline from the "Area of interest" answer */
+  pick:interest=>["Foundation funding","Corporate grant","Behavioral health partnership"].includes(interest)
+   ?{pipeline:"Private Grants",start:"Research or introduction",
+     stages:["Research or introduction","Inquiry or LOI","Invited","Application","Award","Reporting","Renewal"]}
+   :{pipeline:"Sponsorships & Donations",start:"Prospect",
+     stages:["Prospect","Meeting or appeal","Package sent","Committed","Invoiced or received","Thank-you and recognition","Repeat"]}}};
+
+/* "How did you hear about us?" appears on every form (HubSpot field: How did you hear about us) */
+const HEARD=["how","How did you hear about us? *","select",["Website","Social media","Newsletter","Partner referral","WSCADV","Event","Other"]];
+
 const EXTRA={
- training:[["who","Who is paying? *","select",["I am paying","My employer or organization","A sponsor or scholarship","Not sure"]],["prereq","DV-101 prerequisite status","select",["Completed","In progress","Not started","Not sure"]],["interest","Interested in","select",["April 2027 cohort","A later cohort","Credential information","Sponsored seat"]]],
- agency:[["org","Organization or department *","text"],["size","Approximate number of staff to train","select",["1–2","3–9","10–24","25+","Not sure"]],["need","Interested in","select",["40-hour course group seats","Custom agency training","Not sure yet"]]],
- grants:[["org","Government or agency name *","text"],["program","Program or funding area","text"],["role","Your interest","select",["Co-responder partnership","Victim services funding","Other collaboration","Not sure"]]],
- giving:[["org","Organization *","text"],["interest","Area of interest","select",["Foundation funding","Corporate sponsorship","Employee giving","Behavioral health partnership","Sponsor a seat","Event sponsorship","Not sure yet"]],["route","How do you accept proposals?","select",["Open application or LOI","Invitation only","Warm introduction preferred","Not sure"]]]};
+ training:[["who","Who is paying? *","select",["I am paying","My employer or organization","A sponsor or scholarship","Not sure"]],
+  ["prereq","DV-101 prerequisite status","select",["Completed","In progress","Not started","Not sure"]],
+  ["interest","Interested in","select",["April 2027 cohort","A later cohort","Credential information","Sponsored seat"]],HEARD],
+ agency:[["org","Organization or department *","text"],
+  ["size","Approximate number of staff to train","select",["1–2","3–9","10–24","25+","Not sure"]],
+  ["need","Interested in","select",["40-hour course group seats","Custom agency training","Not sure yet"]],
+  ["timing","When is your training budget decided?","select",["Within 3 months","3–6 months","6–12 months","Not sure"]],HEARD],
+ grants:[["org","Government or agency name *","text"],["program","Program or funding area","text"],
+  ["role","Your interest","select",["Co-responder partnership","Victim services funding","Other collaboration","Not sure"]],HEARD],
+ giving:[["org","Organization *","text"],
+  ["interest","Area of interest *","select",["Foundation funding","Corporate grant","Behavioral health partnership","Corporate sponsorship","Employee giving","Sponsor a seat","Event sponsorship","Not sure yet"]],
+  ["route","How do you accept proposals?","select",["Open application or LOI","Invitation only","Warm introduction preferred","Not sure"]],HEARD]};
+
+/* Returns the pipeline details for a form (the Giving form depends on the interest chosen) */
+const resolve=k=>k==="giving"?{...ROUTING.giving,...ROUTING.giving.pick($("#giving-interest").value)}:ROUTING[k];
+/* ===== END CRM ROUTING ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fld=(id,l,t,o)=>`<div><label for="${id}">${l}</label>${t==="select"?`<select id="${id}"><option value="">Select…</option>${o.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:`<input id="${id}" autocomplete="off">`}<div class="err" id="e-${id}"></div></div>`;
@@ -282,7 +314,8 @@ $$(".formbox").forEach(b=>{const k=b.dataset.stream,R=ROUTING[k];
   EXTRA[k].forEach(x=>{if(x[1].includes("*"))req.push([k+"-"+x[0],"Required."])});
   req.forEach(([id,m])=>{const el=$("#"+id),bad=!el.value.trim()||(id.endsWith("-email")&&!/^\S+@\S+\.\S+$/.test(el.value));$("#e-"+id).textContent=bad?m:"";el.setAttribute("aria-invalid",bad);if(bad&&ok){el.focus()}if(bad)ok=false});
   if(!ok)return;const p=$("#"+k+"-persona").value,r=$(".result",b);r.hidden=false;
-  r.innerHTML=`<strong>Thank you, ${esc($("#"+k+"-name").value.trim())}. This is a prototype, so nothing was sent or stored.</strong><details><summary>Prototype demo: proposed CRM routing (would not be shown to real visitors)</summary><ul class="clean"><li>Revenue stream: ${esc(R.stream)}</li><li>Persona property: ${esc(p)}</li><li>Pipeline: ${esc(R.pipeline)}</li><li>Starting stage: ${esc(R.stages[0])}</li><li>Stages (configurable, awaiting CRM team): ${esc(R.stages.join(" → "))}</li><li>Owner: assigned by persona rule (role TBD)</li><li>Task: follow-up due in 2 business days (proposed)</li></ul></details>`;
+  const D=resolve(k),c=$("#"+k+"-consent").checked?"Yes":"No (not assumed)";
+  r.innerHTML=`<strong>Thank you, ${esc($("#"+k+"-name").value.trim())}. This is a prototype, so nothing was sent or stored.</strong><details><summary>Prototype demo: proposed CRM routing (would not be shown to real visitors)</summary><ul class="clean"><li>Revenue stream: ${esc(D.stream)}</li><li>Persona: ${esc(p)}</li><li>HubSpot pipeline: ${esc(D.pipeline)}</li><li>Starting stage: ${esc(D.start)}</li><li>Stages: ${esc(D.stages.join(" → "))}</li><li>How they heard: ${esc($("#"+k+"-how").value)}</li><li>Email consent: ${c}</li><li>Owner: PBF Team (assigned by persona)</li><li>Task: follow-up due in 2 business days (proposed)</li></ul></details>`;
   r.focus();$("form",b).reset();if(R.personas.length===1)$("#"+k+"-persona",b).value=R.personas[0];});});
 const names=["home","training","agency","grants","giving"],titles={home:"Home",training:"Training & Certification",agency:"Agency Training & Contracts",grants:"State & Federal Grant Funding",giving:"Donations, Sponsorships & Events"};
 function route(first){let h=(location.hash||"#home").slice(1);if(!names.includes(h))h="home";
