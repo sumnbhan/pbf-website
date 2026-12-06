@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Be Free – Proposed Website (Student Consulting Prototype)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fcfaf7;--surface:#fff;--ink:#1d2430;--muted:#4a5565;--brand:#4b2175;--on:#fff;--soft:#f3edf8;--line:#e4dde9;--focus:#0b5fff;--dark:#2a1244;--s1:#4b2175;--s2:#a14a0e;--s3:#0b5a8f;--s4:#0b6b63}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111a;--surface:#1e1a27;--ink:#f1eef5;--muted:#c5bed1;--brand:#c9a6f0;--on:#1b0f2b;--soft:#241e30;--line:#3a3347;--focus:#8fb4ff;--dark:#0e0a14;--s1:#c9a6f0;--s2:#f2a56b;--s3:#8cc7f5;--s4:#6fd3c8}}
+:root[data-theme="dark"]{--bg:#14111a;--surface:#1e1a27;--ink:#f1eef5;--muted:#c5bed1;--brand:#c9a6f0;--on:#1b0f2b;--soft:#241e30;--line:#3a3347;--focus:#8fb4ff;--dark:#0e0a14;--s1:#c9a6f0;--s2:#f2a56b;--s3:#8cc7f5;--s4:#6fd3c8}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5.2vw,3.4rem)}h2{font-size:clamp(1.55rem,3.4vw,2.2rem)}h3{font-size:1.2rem}
+h1:focus{outline:none}a{color:var(--brand)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}section{padding:3.5rem 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem 1rem;z-index:99}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.proto{background:#fff4d6;color:#5c4400;font-size:.88rem;padding:.45rem 0;text-align:center}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:space-between;padding-top:.5rem;padding-bottom:.5rem}
+.brand{font:700 1.25rem Georgia,serif;color:var(--brand);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.1rem 1rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none;padding:.55rem 0;display:inline-block;border-bottom:3px solid transparent}nav a:hover{border-color:var(--line)}nav a[aria-current="page"]{border-color:var(--brand);font-weight:700}
+.btn{display:inline-block;border:2px solid var(--brand);background:var(--brand);color:var(--on);padding:.7rem 1.3rem;border-radius:8px;font:600 1rem inherit;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--brand)}.btn.sm{padding:.45rem .9rem;font-size:.92rem;min-height:40px}
+.exit{background:#b3261e;border-color:#b3261e;color:#fff}
+.hero{background:linear-gradient(135deg,var(--dark),#5b2a86);color:#fff;padding:4.5rem 0 4rem}
+.hero p.lead{font-size:1.2rem;max-width:46rem;color:#ece4f5}.hero .btn{background:#fff;color:#2a1244;border-color:#fff}.hero .btn.alt{background:transparent;color:#fff}
+.hero a.crumb{color:#ffd9b8}
+.eyebrow{font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.82rem;color:#ffc999;margin:0 0 .4rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem}.card p{margin:.25rem 0 0;color:var(--muted)}
+.alt-bg{background:var(--soft)}
+.sc{border-top:6px solid var(--ac);display:flex;flex-direction:column;gap:.35rem}.sc h3{color:var(--ac)}.sc .btn{margin-top:auto;align-self:flex-start;border-color:var(--ac);background:var(--ac);color:var(--on)}
+.s1{--ac:var(--s1)}.s2{--ac:var(--s2)}.s3{--ac:var(--s3)}.s4{--ac:var(--s4)}
+@media (prefers-color-scheme:light){.sc .btn{color:#fff}}
+.pc{border-left:6px solid var(--ac)}.pc h3{color:var(--ac)}
+ul.clean{padding-left:1.15rem;margin:.3rem 0}ul.clean li{margin:.3rem 0}
+.b{display:inline-block;font:700 .72rem system-ui;border-radius:6px;padding:.12rem .45rem;margin-right:.3rem;vertical-align:middle;text-transform:uppercase;letter-spacing:.03em}
+.b.ex{background:#d9f2e3;color:#0b4a2a}.b.pr{background:#e6dcf7;color:#3b1a66}.b.cf{background:#fff0c2;color:#5c4400}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;font-size:.92rem;color:var(--muted)}
+.mission{font:1.35rem/1.5 Georgia,serif;border-left:5px solid var(--s2);padding-left:1rem;margin:1rem 0}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ac,var(--brand));color:var(--on);font-weight:700;margin-bottom:.3rem}
+@media (prefers-color-scheme:light){.steps li::before{color:#fff}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:.96rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.55rem .6rem;vertical-align:top}
+.note{background:#fff4d6;color:#5c4400;border:1px solid #e0b93a;border-radius:10px;padding:.8rem 1rem;margin:1rem 0;font-size:.95rem}
+.pill{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;margin:.2rem;font-size:.95rem}
+.cta{background:linear-gradient(135deg,var(--dark),#5b2a86);color:#fff;text-align:center}.cta .btn{background:#fff;color:#2a1244;border-color:#fff}.cta .btn.alt{background:transparent;color:#fff}
+form.f{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.full{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:.25rem}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--muted);border-radius:8px;padding:.65rem;min-height:44px}
+input[type=checkbox]{width:auto;min-height:0}
+.err{color:#b3261e;font-size:.9rem;min-height:1.1em}@media (prefers-color-scheme:dark){.err{color:#ff9d94}}
+.result{background:var(--surface);border:2px solid var(--s4);border-radius:12px;padding:1rem;margin-top:1rem}
+details{border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.6rem 0;background:var(--soft)}summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{background:var(--dark);color:#d9cfe6;padding:2.5rem 0;font-size:.93rem}footer a{color:#fff}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="proto" role="note"><strong>Student consulting project prototype</strong> (Regis University MBA) proposing a website for Project Be Free. Not the official PBF website. Do not enter real personal information.</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home">Project Be Free</a>
+<nav aria-label="Primary"><ul>
+<li><a href="#home" data-nav="home">Home</a></li>
+<li><a href="#training" data-nav="training">Training</a></li>
+<li><a href="#agency" data-nav="agency">Agency Contracts</a></li>
+<li><a href="#grants" data-nav="grants">Public Funding</a></li>
+<li><a href="#giving" data-nav="giving">Give &amp; Sponsor</a></li>
+<li><a href="https://project-be-free.com/home/" target="_blank" rel="noopener">Official site <span aria-hidden="true">↗</span><span class="sr">(opens in new tab)</span></a></li></ul></nav>
+<a class="btn sm exit" href="https://weather.com/" rel="noopener" aria-label="Quick exit: leave this site immediately">EXIT</a>
+</div></header>
+
+<main id="main">
+
+<!-- HOME -->
+<div class="view" id="v-home">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Proposed homepage</p>
+<h1 tabindex="-1">Everyone deserves healing. Everyone deserves a stable foundation.</h1>
+<p class="lead">Project Be Free provides crisis response for people affected by domestic violence. Explore how to learn with us, train your team, fund public partnerships, or give and sponsor.</p>
+<p><a class="btn" href="#training">Explore training</a> <a class="btn alt" href="#giving">Give or sponsor</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Choose your pathway</h2>
+<p class="legend"><span><span class="b ex">Existing</span>on PBF’s official site</span><span><span class="b pr">Proposed</span>new service or improvement</span><span><span class="b cf">Confirm</span>awaiting PBF confirmation</span></p>
+<div class="grid">
+<article class="card sc s1"><h3>Training &amp; Certification</h3><p>For <strong>credentialed advocates</strong> and <strong>clinicians</strong>: a 40-hour domestic violence training. <span class="b pr">Proposed</span> April 2027 cohort.</p><a class="btn" href="#training">Training pathway</a></article>
+<article class="card sc s2"><h3>Agency Training &amp; Contracts</h3><p>For <strong>police training leads</strong> and <strong>agency program directors</strong>: group seats, one invoice. <span class="b pr">Proposed</span></p><a class="btn" href="#agency">Agency pathway</a></article>
+<article class="card sc s3"><h3>State &amp; Federal Grant Funding</h3><p>For <strong>public funders</strong> and municipal partners: co-responder collaboration and partnership.</p><a class="btn" href="#grants">Public funding pathway</a></article>
+<article class="card sc s4"><h3>Donations, Sponsorships &amp; Events</h3><p>For <strong>private foundations</strong>, <strong>corporate funders</strong> and <strong>behavioral health funders</strong>.</p><a class="btn" href="#giving">Give &amp; sponsor pathway</a></article>
+</div></div></section>
+<section class="alt-bg"><div class="wrap">
+<h2>Our mission</h2>
+<p class="mission">To provide crisis response to individuals affected by domestic violence, using community partnerships to support and navigate mental health needs, increase advocacy, and promote individual wellbeing.</p>
+<p><span class="b ex">Existing</span>Founded in August 2020, Project Be Free is a 501(c)(3) nonprofit in Renton, Washington (tax ID 85-2820252).</p>
+<div class="grid" style="margin-top:1.4rem">
+<div class="card"><h3>Licensed first responders</h3><p>First-responding mental health providers are trained in domestic violence advocacy and are licensed mental health workers.</p></div>
+<div class="card"><h3>In homes and community</h3><p>We work with clients in their homes and out in the community.</p></div>
+<div class="card"><h3>Carefully chosen partners</h3><p>We connect people in need with selected partnering organizations.</p></div>
+<div class="card"><h3>Holistic healing</h3><p>Healing as soul, mind and body, with connection to long-term mental health and primary care.</p></div></div>
+<p><a class="btn alt" href="https://project-be-free.com/about-us/" target="_blank" rel="noopener">About PBF <span aria-hidden="true">↗</span></a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Impact, reported responsibly</h2>
+<p style="max-width:46rem">Survivor confidentiality comes first. This site does not use survivor stories or survivor data. Impact will be shared through aggregate, non-identifying measures once PBF confirms them. <span class="b cf">Confirm</span></p>
+<h3 style="margin-top:1.5rem">Partners and funders named on PBF’s website</h3>
+<p><span class="pill">Impact 100 Seattle</span><span class="pill">WA Dept. of Commerce</span><span class="pill">City of Renton</span><span class="pill">City of Kent</span><span class="pill">City of Auburn</span><span class="pill">City of Bellevue</span><span class="pill">King County</span><span class="pill">Renton Regional Community Foundation</span><span class="pill">The Starbucks Foundation</span> <span class="b cf">Confirm display permission</span></p>
+<p><a href="https://project-be-free.com/impact/" target="_blank" rel="noopener">PBF Impact page <span aria-hidden="true">↗</span></a></p>
+</div></section>
+</div>
+
+<!-- TRAINING -->
+<div class="view" id="v-training" hidden>
+<section class="hero s1"><div class="wrap">
+<p class="eyebrow">Training &amp; Certification</p>
+<h1 tabindex="-1">40 hours of practical domestic violence training for advocates and clinicians.</h1>
+<p class="lead">Live, virtual training over one week, built on PBF’s crisis response and community partnership experience. <span class="b pr">Proposed</span> next cohort: mid-April 2027.</p>
+<p><button class="btn" data-go="form">Ask about enrollment</button> <a class="btn alt" href="#agency">My organization will pay</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Find your path</h2>
+<div class="grid">
+<article class="card pc s1"><h3>Credentialed Advocate</h3><p>Advocates, case managers, crisis counselors and volunteer advocates seeking credential renewal and practical skills.</p>
+<ul class="clean"><li>Complete the training hours in one course <span class="b cf">Confirm NACP details</span></li><li>Practical systems-navigation skills informed by PBF’s co-response experience</li><li>Employer-sponsored enrollment <span class="b pr">Proposed</span></li></ul></article>
+<article class="card pc s2"><h3>Clinician</h3><p>Licensed counselors, therapists, social workers and clinical interns who want to better recognize and respond to domestic violence.</p>
+<ul class="clean"><li>Continuing education hours <span class="b cf">Confirm NBCC details</span></li><li>Trauma-informed screening, safety planning and referrals</li><li>Clinician-specific registration language <span class="b pr">Proposed</span></li></ul></article>
+</div>
+<h2 style="margin-top:2.5rem">Course essentials</h2>
+<div class="grid">
+<div class="card"><h3>Format</h3><p>40 hours, live and virtual, over one week. <span class="b cf">Confirm</span></p></div>
+<div class="card"><h3>Prerequisite</h3><p>A single prerequisite: the 25–30 hour DV-101 course, which PBF does not teach. Clear guidance on where to complete it is <span class="b pr">Proposed</span>. <span class="b cf">Confirm rule and wording</span></p></div>
+<div class="card"><h3>Credentials &amp; credit</h3><p>NACP approval and NBCC continuing education hours. <span class="b cf">Confirm exact approval, credit hours and wording before publishing</span></p></div>
+<div class="card"><h3>Next cohort</h3><p>Mid-April 2027. <span class="b pr">Proposed</span> A cohort runs once enough seats are paid. <span class="b cf">Confirm date and minimum</span></p></div>
+</div>
+<h2 style="margin-top:2.5rem">Pricing</h2>
+<div class="note"><strong>Pricing requires client confirmation.</strong> The options below come from the project team’s price-test proposal. None are final or approved by PBF.</div>
+<div class="scroll"><table><caption class="sr">Proposed price options</caption><thead><tr><th>Option</th><th>Proposed price</th><th>Who it is for</th></tr></thead><tbody>
+<tr><td>Standard</td><td>$450</td><td>Individual advocates and clinicians</td></tr>
+<tr><td>Early registration (by March 1)</td><td>$395</td><td>Anyone who registers early</td></tr>
+<tr><td>Group, 3+ seats, one invoice</td><td>$375 per seat</td><td>Agencies and partners (<a href="#agency">see agency pathway</a>)</td></tr>
+<tr><td>Student or sponsored seat</td><td>$295</td><td>Interns who completed DV-101; donor-paid seats</td></tr></tbody></table></div>
+<p>Payment methods and refund or cancellation terms are <span class="b cf">Confirm</span>.</p>
+<h2 style="margin-top:2.5rem">Proposed enrollment pathway</h2>
+<ol class="steps s1">
+<li><h3>Check fit</h3><p>Confirm your role, credential or CE need, and DV-101 status.</p></li>
+<li><h3>Register</h3><p>One online form, no Google sign-in required. Say who is paying.</p></li>
+<li><h3>Confirm prerequisite</h3><p>Share proof of DV-101 completion.</p></li>
+<li><h3>Pay</h3><p>Secure online payment by the deadline.</p></li>
+<li><h3>Seat confirmed</h3><p>Reminders and joining details sent automatically.</p></li></ol>
+<p>The cohort is confirmed once the minimum paid enrollment is reached. <span class="b cf">PBF to set</span></p>
+</div></section>
+<section class="alt-bg"><div class="wrap"><h2>Training inquiry</h2><div class="formbox" data-stream="training"></div></div></section>
+</div>
+
+<!-- AGENCY -->
+<div class="view" id="v-agency" hidden>
+<section class="hero s2"><div class="wrap">
+<p class="eyebrow">Agency Training &amp; Service Contracts</p>
+<h1 tabindex="-1">Train your team together, with one proposal and one invoice.</h1>
+<p class="lead">Group training for police departments and community agencies, shaped by PBF’s experience responding to domestic violence alongside partners. <span class="b pr">Proposed</span> group enrollment and invoicing.</p>
+<p><button class="btn" data-go="form">Request a group proposal</button> <a class="btn alt" href="#training">See the 40-hour course</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Find your path</h2>
+<div class="grid">
+<article class="card pc s2"><h3>Police Training Lead</h3><p>Training coordinators, sergeants, DV detectives and victim services coordinators.</p>
+<ul class="clean"><li>Training informed by PBF’s co-response work with police partners <span class="b cf">Confirm wording</span></li><li>Topics such as coercive control, lethality assessment and trauma-informed response <span class="b pr">Proposed</span></li><li>Documented training hours and flexible scheduling for shift coverage <span class="b pr">Proposed</span></li><li>Department-ready proposal for budget and approval steps <span class="b pr">Proposed</span></li></ul></article>
+<article class="card pc s1"><h3>Agency Program Director</h3><p>Executive and program directors, clinical supervisors, HR and training managers.</p>
+<ul class="clean"><li>Onboarding and workforce development in one coordinated cohort</li><li>Group enrollment, one invoice and coordinated schedules <span class="b pr">Proposed</span></li><li>Training that serves both advocacy and behavioral health staff</li><li>Credential details per participant <span class="b cf">Confirm</span></li></ul></article></div>
+<h2 style="margin-top:2.5rem">Group purchasing, made simple <span class="b pr">Proposed</span></h2>
+<div class="grid">
+<div class="card"><h3>Group enrollment</h3><p>Enroll several staff in one step instead of individual sign-ups.</p></div>
+<div class="card"><h3>Proposed group pricing</h3><p>$375 per seat for 3 or more seats. <span class="b cf">Pricing requires client confirmation</span></p></div>
+<div class="card"><h3>Consolidated invoicing</h3><p>One invoice and a W-9 for your purchasing office. <span class="b cf">Confirm terms and documents</span></p></div>
+<div class="card"><h3>Planning conversation</h3><p>Talk through group size, timing, approvals and invoice needs before committing.</p></div></div>
+<h2 style="margin-top:2.5rem">How it works</h2>
+<ol class="steps s2"><li><h3>Inquire</h3><p>Tell us your role, group size and timing.</p></li><li><h3>Plan</h3><p>We discuss need, approvers and purchasing steps.</p></li><li><h3>Receive a proposal</h3><p>One-page proposal with schedule, group rate and invoice process.</p></li><li><h3>Train</h3><p>Participants attend; one invoice is issued.</p></li></ol>
+</div></section>
+<section class="alt-bg"><div class="wrap"><h2>Agency training inquiry</h2><div class="formbox" data-stream="agency"></div></div></section>
+</div>
+
+<!-- GRANTS -->
+<div class="view" id="v-grants" hidden>
+<section class="hero s3"><div class="wrap">
+<p class="eyebrow">State &amp; Federal Grant Funding</p>
+<h1 tabindex="-1">Partnering with governments to strengthen community response.</h1>
+<p class="lead">Project Be Free works with local governments and public funders to connect survivors with advocacy, mental health navigation and community support.</p>
+<p><button class="btn" data-go="form">Start a partnership conversation</button> <a class="btn alt" href="https://project-be-free.com/impact/" target="_blank" rel="noopener">PBF Impact page <span aria-hidden="true">↗</span></a></p>
+</div></section>
+<section><div class="wrap">
+<div class="grid"><article class="card pc s3"><h3>Public Funder</h3><p>State and federal program officers, city and county staff, and municipal partners who manage public funding for domestic violence response and community safety.</p>
+<ul class="clean"><li>A community nonprofit partner for co-responder and crisis response programs</li><li>Reliable reporting, deadlines and renewal planning <span class="b pr">Proposed</span></li><li>Aggregate, non-identifying program reporting <span class="b cf">Confirm</span></li></ul></article>
+<article class="card"><h3>Who PBF works with</h3><p><span class="b ex">Existing</span>PBF’s website names the cities of Renton, Kent, Auburn and Bellevue, King County and the Washington State Department of Commerce among its funders and partners. <span class="b cf">Confirm current status and display permission</span></p></article></div>
+<h2 style="margin-top:2.5rem">Co-responder programs and collaboration</h2>
+<div class="note"><strong>Eligibility note.</strong> Some public funding, including state co-responder funds under HB 1498, is directed to cities rather than nonprofits. Project Be Free is not presenting itself as directly eligible for funds intended for municipalities. PBF seeks to be a community nonprofit partner (for example, as a subrecipient) that cities can name in their own applications. <span class="b cf">Confirm HB 1498 wording with PBF</span></div>
+<div class="grid">
+<div class="card"><h3>For cities and counties</h3><p>Explore PBF as a community partner in your co-responder or victim services proposals. <span class="b pr">Proposed</span></p></div>
+<div class="card"><h3>For state and federal funders</h3><p>Discuss program alignment, eligibility and reporting expectations before any application.</p></div>
+<div class="card"><h3>Funding collaboration</h3><p>Planning conversations about timelines and scope help partners align on realistic roles. <span class="b pr">Proposed</span></p></div></div>
+<h2 style="margin-top:2.5rem">Partnership pathway <span class="b pr">Proposed</span></h2>
+<ol class="steps s3"><li><h3>Introduce</h3><p>Share your program, geography and priorities.</p></li><li><h3>Check roles</h3><p>Clarify who applies, who receives funds and PBF’s role.</p></li><li><h3>Plan together</h3><p>Agree on scope, reporting and calendar.</p></li><li><h3>Sustain</h3><p>Review progress and plan renewal well ahead of time.</p></li></ol>
+</div></section>
+<section class="alt-bg"><div class="wrap"><h2>Public funding partnership inquiry</h2><div class="formbox" data-stream="grants"></div></div></section>
+</div>
+
+<!-- GIVING -->
+<div class="view" id="v-giving" hidden>
+<section class="hero s4"><div class="wrap">
+<p class="eyebrow">Donations, Sponsorships &amp; Charitable Events</p>
+<h1 tabindex="-1">Invest in survivor safety. Strengthen the people who respond.</h1>
+<p class="lead">Foundations, businesses and health funders can partner with PBF to support crisis response, advocacy and trained professionals.</p>
+<p><button class="btn" data-go="form">Start a funding conversation</button> <a class="btn alt" href="https://www.paypal.com/paypalme/ProjectBeFree" target="_blank" rel="noopener">Donate today <span aria-hidden="true">↗</span></a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Find your funding path</h2>
+<div class="grid">
+<article class="card pc s1"><h3>Private Foundations</h3><p><strong>Focus:</strong> sustainable, community-centered impact.</p><ul class="clean"><li>A model combining survivor support, police partnerships and workforce development</li><li>General operating, training and multi-year support</li><li>Transparent reporting and measures <span class="b pr">Proposed</span></li></ul></article>
+<article class="card pc s2"><h3>Corporate Funders</h3><p><strong>Focus:</strong> community partnership and employee engagement.</p><ul class="clean"><li><span class="b ex">Existing</span>Employee giving, grants, raffle donations, certificates and sponsorships</li><li>Sponsorship tiers tied to PBF events <span class="b pr">Proposed</span></li><li>Privacy-respecting recognition and anonymized reporting <span class="b pr">Proposed</span></li></ul></article>
+<article class="card pc s3"><h3>Behavioral Health Funders</h3><p><strong>Focus:</strong> coordinated, trauma-informed care.</p><ul class="clean"><li>Licensed mental health providers trained in domestic violence advocacy</li><li>Clinician training and care-coordination partnerships</li><li>Health-focused outcome and referral measures <span class="b pr">Proposed</span></li></ul></article></div>
+<h2 style="margin-top:2.5rem">Ways to partner</h2>
+<div class="grid">
+<div class="card"><h3>Foundation funding</h3><p>Operating, program and training support. Open application routes and introductions are both welcome. <span class="b cf">Confirm</span></p></div>
+<div class="card"><h3>Corporate sponsorship &amp; employee giving</h3><p><span class="b ex">Existing</span> corporate giving form on the official site. Sponsorship tiers and packages are <span class="b pr">Proposed</span>; amounts and benefits <span class="b cf">Confirm</span>.</p></div>
+<div class="card"><h3>Behavioral health partnerships</h3><p>Support integrated crisis response and clinician training that links survivors to care. <span class="b cf">Confirm</span></p></div>
+<div class="card"><h3>Sponsor a seat <span class="b pr">Proposed</span></h3><p>Fund a training seat for an intern, advocate or clinician. Seat amount <span class="b cf">requires client confirmation</span> (a $295 sponsored-seat price is under review).</p></div>
+<div class="card"><h3>Charitable events</h3><p>Event sponsorship, including PBF’s Survivor Symposium and gala. <span class="b cf">Confirm event details</span> <a href="https://project-be-free.com/events/" target="_blank" rel="noopener">PBF events <span aria-hidden="true">↗</span></a></p></div>
+<div class="card"><h3>Individual donations</h3><p><span class="b ex">Existing</span> Donations are tax-deductible and processed through PBF’s official channels.</p><p><a href="https://project-be-free.com/ways-to-give/" target="_blank" rel="noopener">Ways to give <span aria-hidden="true">↗</span></a></p></div></div>
+<p style="margin-top:1.5rem">Funders can expect aggregate, non-identifying reporting. Survivor stories are not used in fundraising. <span class="b cf">Confirm reporting commitments</span></p>
+</div></section>
+<section class="alt-bg"><div class="wrap"><h2>Funding partnership inquiry</h2><div class="formbox" data-stream="giving"></div></div></section>
+</div>
+
+<section class="cta"><div class="wrap">
+<h2>Ready to take the next step?</h2>
+<p><a class="btn" href="#training">Training</a> <a class="btn" href="#agency">Agency contracts</a> <a class="btn" href="#grants">Public funding</a> <a class="btn" href="#giving">Give &amp; sponsor</a></p>
+<p><a class="btn alt" href="https://project-be-free.com/" target="_blank" rel="noopener">Visit the official PBF site <span aria-hidden="true">↗</span></a> <a class="btn alt" href="https://project-be-free.com/contact-us/" target="_blank" rel="noopener">Contact PBF <span aria-hidden="true">↗</span></a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<ul aria-label="Official Project Be Free links">
+<li><a href="https://project-be-free.com/" target="_blank" rel="noopener">Official site</a></li><li><a href="https://project-be-free.com/about-us/" target="_blank" rel="noopener">About</a></li><li><a href="https://project-be-free.com/impact/" target="_blank" rel="noopener">Impact</a></li><li><a href="https://project-be-free.com/ways-to-give/" target="_blank" rel="noopener">Ways to give</a></li><li><a href="https://project-be-free.com/events/" target="_blank" rel="noopener">Events</a></li><li><a href="https://project-be-free.com/newsletter/" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://project-be-free.com/contact-us/" target="_blank" rel="noopener">Contact</a></li><li><a href="https://www.linkedin.com/company/project-be-free" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/ProjectBeFreeNPC" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/project_be_free/" target="_blank" rel="noopener">Instagram</a></li></ul>
+<p>Project Be Free is a tax exempt nonprofit organization under 501(c)(3). Tax ID 85-2820252. 306 Wells Avenue South, Unit D, Renton, WA 98057.</p>
+<p><strong>Student consulting project prototype</strong> created for Regis University coursework. Not the official Project Be Free website. No data is collected or transmitted. Proposed services are not yet offered unless marked Existing.</p>
+</div></footer>
+
+<script>
+/* Configurable routing. Stage names are placeholders until the CRM team confirms them. */
+const ROUTING={
+ training:{stream:"Training & Certification",pipeline:"Individual Enrollment (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Credentialed Advocate","Clinician"]},
+ agency:{stream:"Agency Training & Service Contracts",pipeline:"Agency Contracts (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Police Training Lead","Agency Program Director"]},
+ grants:{stream:"State & Federal Grants",pipeline:"Public Grants (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Public Funder"]},
+ giving:{stream:"Donations, Sponsorships & Events",pipeline:"Private Funding / Corporate Giving (name TBD)",stages:["Stage 1 (TBD)","Stage 2 (TBD)","Stage 3 (TBD)","Stage 4 (TBD)"],personas:["Private Foundation","Corporate Funder","Behavioral Health Funder"]}};
+const EXTRA={
+ training:[["who","Who is paying? *","select",["I am paying","My employer or organization","A sponsor or scholarship","Not sure"]],["prereq","DV-101 prerequisite status","select",["Completed","In progress","Not started","Not sure"]],["interest","Interested in","select",["April 2027 cohort","A later cohort","Credential information","Sponsored seat"]]],
+ agency:[["org","Organization or department *","text"],["size","Approximate number of staff to train","select",["1–2","3–9","10–24","25+","Not sure"]],["need","Interested in","select",["40-hour course group seats","Custom agency training","Not sure yet"]]],
+ grants:[["org","Government or agency name *","text"],["program","Program or funding area","text"],["role","Your interest","select",["Co-responder partnership","Victim services funding","Other collaboration","Not sure"]]],
+ giving:[["org","Organization *","text"],["interest","Area of interest","select",["Foundation funding","Corporate sponsorship","Employee giving","Behavioral health partnership","Sponsor a seat","Event sponsorship","Not sure yet"]],["route","How do you accept proposals?","select",["Open application or LOI","Invitation only","Warm introduction preferred","Not sure"]]]};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fld=(id,l,t,o)=>`<div><label for="${id}">${l}</label>${t==="select"?`<select id="${id}"><option value="">Select…</option>${o.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:`<input id="${id}" autocomplete="off">`}<div class="err" id="e-${id}"></div></div>`;
+$$(".formbox").forEach(b=>{const k=b.dataset.stream,R=ROUTING[k];
+ b.innerHTML=`<p><strong>Prototype:</strong> this form sends and stores nothing. Use fictional sample data only, and never survivor or client information.</p>
+ <form class="f" novalidate data-k="${k}">
+ ${fld(k+"-name","Contact name *","text")}${fld(k+"-email","Email *","text")}
+ <div><label for="${k}-persona">I am a… *</label><select id="${k}-persona"><option value="">Select…</option>${R.personas.map(p=>`<option>${p}</option>`).join("")}</select><div class="err" id="e-${k}-persona"></div></div>
+ ${EXTRA[k].map(x=>fld(k+"-"+x[0],x[1],x[2],x[3])).join("")}
+ <div class="full"><label for="${k}-msg">Message</label><textarea id="${k}-msg" rows="3" autocomplete="off"></textarea></div>
+ <div class="full"><label><input type="checkbox" id="${k}-consent"> I agree to be contacted (sample consent)</label></div>
+ <div class="full"><button class="btn" type="submit">Send inquiry</button></div></form><div class="result" hidden tabindex="-1" role="status"></div>`;
+ if(R.personas.length===1)$("#"+k+"-persona",b).value=R.personas[0];
+ $("form",b).addEventListener("submit",e=>{e.preventDefault();let ok=true;
+  const req=[[k+"-name","Enter a name."],[k+"-email","Enter a valid email."],[k+"-persona","Choose one."]];
+  EXTRA[k].forEach(x=>{if(x[1].includes("*"))req.push([k+"-"+x[0],"Required."])});
+  req.forEach(([id,m])=>{const el=$("#"+id),bad=!el.value.trim()||(id.endsWith("-email")&&!/^\S+@\S+\.\S+$/.test(el.value));$("#e-"+id).textContent=bad?m:"";el.setAttribute("aria-invalid",bad);if(bad&&ok){el.focus()}if(bad)ok=false});
+  if(!ok)return;const p=$("#"+k+"-persona").value,r=$(".result",b);r.hidden=false;
+  r.innerHTML=`<strong>Thank you, ${esc($("#"+k+"-name").value.trim())}. This is a prototype, so nothing was sent or stored.</strong><details><summary>Prototype demo: proposed CRM routing (would not be shown to real visitors)</summary><ul class="clean"><li>Revenue stream: ${esc(R.stream)}</li><li>Persona property: ${esc(p)}</li><li>Pipeline: ${esc(R.pipeline)}</li><li>Starting stage: ${esc(R.stages[0])}</li><li>Stages (configurable, awaiting CRM team): ${esc(R.stages.join(" → "))}</li><li>Owner: assigned by persona rule (role TBD)</li><li>Task: follow-up due in 2 business days (proposed)</li></ul></details>`;
+  r.focus();$("form",b).reset();if(R.personas.length===1)$("#"+k+"-persona",b).value=R.personas[0];});});
+const names=["home","training","agency","grants","giving"],titles={home:"Home",training:"Training & Certification",agency:"Agency Training & Contracts",grants:"State & Federal Grant Funding",giving:"Donations, Sponsorships & Events"};
+function route(first){let h=(location.hash||"#home").slice(1);if(!names.includes(h))h="home";
+ $$(".view").forEach(v=>v.hidden=v.id!=="v-"+h);
+ $$("[data-nav]").forEach(a=>a.dataset.nav===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.title=titles[h]+" – Project Be Free (Student Prototype)";
+ if(!first){window.scrollTo(0,0);const t=$("#v-"+h+" h1");t&&t.focus({preventScroll:true})}}
+window.addEventListener("hashchange",()=>route(false));route(true);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const v=g.closest(".view"),f=$(".formbox",v);f.scrollIntoView({behavior:"smooth",block:"start"});const i=$("input,select",f);setTimeout(()=>i&&i.focus({preventScroll:true}),400)}});
+</script>
+</body>
+</html>
